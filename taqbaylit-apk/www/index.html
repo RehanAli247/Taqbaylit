@@ -10,7 +10,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a28;--card:#18273a;--ink:#eaf0f6;--mute:#9fb0c1;--blue:#5da2ea;--blue2:#1d3552;--ok:#4cc57e;--okbg:#17372a;--bad:#ef7d6f;--badbg:#3d2121;--line:#2b3d52;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1a28;--card:#18273a;--ink:#eaf0f6;--mute:#9fb0c1;--blue:#5da2ea;--blue2:#1d3552;--ok:#4cc57e;--okbg:#17372a;--bad:#ef7d6f;--badbg:#3d2121;--line:#2b3d52;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background-color:var(--bg);background-attachment:fixed;background-image:radial-gradient(circle at 0% 0%,rgba(21,101,176,.20),transparent 45%),radial-gradient(circle at 100% 40%,rgba(42,154,67,.16),transparent 42%),radial-gradient(circle at 15% 100%,rgba(255,207,0,.18),transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%233a86d4' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M44 6 82 44 44 82 6 44Z'/%3E%3Cpath d='M44 26 62 44 44 62 26 44Z'/%3E%3C/g%3E%3Cpath d='M0 44h10M78 44h10M44 0v10M44 78v10' stroke='%23d52b1e' stroke-opacity='.18' stroke-width='2'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23ffcf00' fill-opacity='.4'/%3E%3Ccircle cx='88' cy='88' r='4' fill='%23ffcf00' fill-opacity='.4'/%3E%3Ccircle cx='44' cy='44' r='3' fill='%232a9a43' fill-opacity='.35'/%3E%3C/svg%3E")}
+body{background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wall{position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);background-image:radial-gradient(circle at 0% 0%,rgba(21,101,176,.20),transparent 45%),radial-gradient(circle at 100% 40%,rgba(42,154,67,.16),transparent 42%),radial-gradient(circle at 15% 100%,rgba(255,207,0,.18),transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%233a86d4' stroke-opacity='.14' stroke-width='2'%3E%3Cpath d='M44 6 82 44 44 82 6 44Z'/%3E%3Cpath d='M44 26 62 44 44 62 26 44Z'/%3E%3C/g%3E%3Cpath d='M0 44h10M78 44h10M44 0v10M44 78v10' stroke='%23d52b1e' stroke-opacity='.18' stroke-width='2'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23ffcf00' fill-opacity='.4'/%3E%3Ccircle cx='88' cy='88' r='4' fill='%23ffcf00' fill-opacity='.4'/%3E%3Ccircle cx='44' cy='44' r='3' fill='%232a9a43' fill-opacity='.35'/%3E%3C/svg%3E")}
 #app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 16px 40px;min-height:100vh}
 .flag{position:relative;margin:0 -16px}.flag i{display:block;height:13px}.flag b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--red);font:700 34px/1 system-ui,sans-serif;text-shadow:0 0 4px #fff,0 0 2px #fff}
 h1 small{font:600 14px system-ui,sans-serif;color:var(--mute)}
@@ -37,7 +38,7 @@ h1{font:700 26px Georgia,serif;margin:0}h2{font:700 22px Georgia,serif;margin:8p
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600}
 .fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
 .center{text-align:center;padding-top:30px}.big{font:700 54px Georgia,serif}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle at 50% 0%,rgba(213,43,30,.34),transparent 70%),linear-gradient(rgba(213,43,30,.14),rgba(213,43,30,.14))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;will-change:opacity;transition:opacity .6s ease;background:radial-gradient(circle at 50% 0%,rgba(213,43,30,.34),transparent 70%),linear-gradient(rgba(213,43,30,.14),rgba(213,43,30,.14))}
 body.warm::before{opacity:1}
 @media (prefers-reduced-motion:reduce){body::before{transition:none}}
 .note{color:var(--mute);font-size:14px}
@@ -50,7 +51,7 @@ body.warm::before{opacity:1}
 .unit.cur{border-color:var(--blue)}
 .more{margin:10px 0}.more summary{cursor:pointer;font-weight:700;color:var(--blue);padding:12px 14px;background:var(--card);border:2px dashed var(--line);border-radius:14px;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:" ▾"}.more[open] summary::after{content:" ▴"}
 .ov .heart{display:inline-block;font-size:64px;line-height:1.2;animation:beat 1.2s infinite}.ovc{animation:popin .35s}
-.cf{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;z-index:51;animation:fall linear both}
+.cf{will-change:transform;position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;z-index:51;animation:fall linear both}
 .pp{position:fixed;bottom:12px;font-size:56px;z-index:51;pointer-events:none;animation:popper .5s both}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(112vh) rotate(720deg)}}
@@ -70,7 +71,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="wall"></div><div id="app"></div>
 <script>
 const RAW=`Greetings|Azul|azul=hello;azul fell-awen=hello to you all;tanemmirt=thank you;ih=yes;uhu=no;ttxil-k=please;ar tufat=see you soon;smeḥ-iyi=excuse me;ṣbaḥ lxir=good morning;msa lxir=good evening;ṣaḥḥa=well done;ahat=maybe
 Family|Tawacult|baba=dad;yemma=mom;gma=my brother;weltma=my sister;jeddi=my grandfather;aqcic=boy;taqcict=girl;argaz=man;tameṭṭut=woman;mmi=my son;yelli=my daughter;tamɣart=old woman
@@ -93,17 +94,17 @@ Sentences 1|Tinfaliyin|ur fhimeɣ ara=I don’t understand;ssneɣ taqbaylit=I kn
 Sentences 2|Tinfaliyin 2|ad ččeɣ aɣrum d udi=I will eat bread and butter;ad swuɣ atay=I will drink tea;ttxil-k ldi tawwurt=please open the door;ttxil-k mdel tawwurt=please close the door;ttxil-k efk-iyi atay=please give me tea;ur ssneɣ ara=I don’t know;weltma teqqim deg uxxam=my sister sits in the house;aqcic yeqqim deg uxxam=the boy sits in the house;ad ṛuḥeɣ ɣer temdint azekka=I will go to the city tomorrow;yemma teffeɣ ɣer taddart=mom goes out to the village;baba yeffeɣ ɣer temdint=dad goes out to the city;gma yeṭṭes deg uxxam=my brother sleeps in the house
 Sentences 3|Tinfaliyin 3|amek telliḍ=how are you;tafukt tecbeḥ ass-a=the sun is beautiful today;taddart tecbeḥ=the village is beautiful;axxam-iw d ameqqran=my house is big;taddart-iw d tamecṭuḥt=my village is small;ur sɛiɣ ara adlis=I don’t have a book;sɛiɣ yiwen n uqcic=I have one boy;ɣriɣ adlis ass-a=I read the book today;ur ẓṛiɣ ara baba=I haven’t seen dad;ad ččeɣ lbaṣel d ṭumaṭic=I will eat onion and tomato;ad ṛuḥeɣ ɣer taḥanut=I will go to the shop;ad ẓṛeɣ yemma azekka=I will see mom tomorrow`;
 const U=RAW.split("\n").map(l=>{const[a,b,c]=l.split("|");return{t:a,k:b,i:c.split(";").map(p=>p.split("="))}});
-const PASS=.8,TRIES=5,VER="1.8",NEWS="the Sky wallpaper now shows a sun in light mode and a moon with a starry night in dark mode.";
+const PASS=.8,TRIES=5,VER="1.9",NEWS="the app now runs faster and scrolls more smoothly.";
 function unitBtn(n){const u=U[n],lock=n>S.open,d=S.done[n],ok=d!=null&&d>=PASS;return `<button class="unit${ok?" done":""}${n===S.open?" cur":""}" ${lock?"disabled":""} onclick="start(${n})"><span class="ic">${ok?"✓":n+1}</span><span><b>${u.t} <small>· ${u.k}</small></b><small>${lock?"Locked: pass the previous unit":d!=null?"Best: "+Math.round(d*100)+"%":u.i.length+" words"}</small></span></button>`}
 function unitList(){const c=Math.min(S.open,U.length-1),st=Math.min(c,Math.max(0,U.length-3)),en=st+3,ix=[...Array(U.length).keys()];const grp=(l,t)=>l.length?`<details class="more"><summary>${t} (${l.length})</summary>${l.map(unitBtn).join("")}</details>`:"";return grp(ix.filter(n=>n<st),"Earlier units")+ix.filter(n=>n>=st&&n<en).map(unitBtn).join("")+grp(ix.filter(n=>n>=en),"More units")}
 function news(){return S.ver===VER?"":`<div class="fb ok">New in version ${VER}: ${NEWS}<button class="btn" onclick="S.ver=VER;save();home()">Got it</button></div>`}
 function copyTxt(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
 function report(ctx){const t="Taqbaylit v"+VER+" feedback\n"+ctx+"\nWhat’s wrong: ";const e=document.getElementById("rep");const fb=()=>{let ok=false;try{ok=copyTxt(t)}catch(x){}if(!e)return;if(ok)e.textContent="Copied. Paste it into a message to me and add what’s wrong.";else{e.textContent="Copy this and send it to me:";const a=document.createElement("textarea");a.readOnly=true;a.rows=3;a.style.width="100%";a.value=t;e.appendChild(a)}};try{if(navigator.share){navigator.share({text:t}).catch(x=>{if(!x||x.name!=="AbortError")fb()})}else fb()}catch(x){fb()}}
-const CHANGES=[["1.8","Sky wallpaper: sun by day, moon and stars at night."],["1.7","Five new color themes (purple, teal, mint, sky, citrus) and a compact color picker."],["1.6","Color themes, wallpaper choices and custom photo wallpaper. Removed the animations setting."],["1.5","Settings page: theme, text size, animations, practice mode."],["1.4","Home screen shows your current unit and the next two, other units in dropdowns. Animated surprise."],["1.3","Redesigned About page, About card on the home screen."],["1.2","About page."],["1.1","Report a problem button."],["1.0","20 units of 12 words each, numbers up to 100, fruits, vegetables, sentences, and 5 tries per lesson."]];
+const CHANGES=[["1.9","Performance: smoother scrolling and faster screens."],["1.8","Sky wallpaper: sun by day, moon and stars at night."],["1.7","Five new color themes (purple, teal, mint, sky, citrus) and a compact color picker."],["1.6","Color themes, wallpaper choices and custom photo wallpaper. Removed the animations setting."],["1.5","Settings page: theme, text size, animations, practice mode."],["1.4","Home screen shows your current unit and the next two, other units in dropdowns. Animated surprise."],["1.3","Redesigned About page, About card on the home screen."],["1.2","About page."],["1.1","Report a problem button."],["1.0","20 units of 12 words each, numbers up to 100, fruits, vegetables, sentences, and 5 tries per lesson."]];
 let tapN=0,tapT=0;
 function tapName(){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>{tapN=0},1500);if(tapN>=3){tapN=0;showLove()}}
 function showLove(){if(document.getElementById("love"))return;const o=document.createElement("div");o.id="love";o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML='<div class="ovc"><div class="heart">❤️</div><h2>Ramy i love ya</h2><button class="btn" id="loveX">Close</button></div><span class="pp" style="left:12px">🎉</span><span class="pp" style="right:12px;animation-delay:.15s">🎊</span>';
-if(S.set.anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const C=["#1565b0","#2a9a43","#ffcf00","#d52b1e","#ffffff"];for(let i=0;i<70;i++){const c=document.createElement("i");c.className="cf";c.style.cssText="left:"+(Math.random()*100)+"%;background:"+C[i%5]+";animation-duration:"+(2.2+Math.random()*2)+"s;animation-delay:"+(Math.random()*1.4)+"s;border-radius:"+(i%3?"2px":"50%");o.appendChild(c)}}
+if(S.set.anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const C=["#1565b0","#2a9a43","#ffcf00","#d52b1e","#ffffff"];for(let i=0;i<40;i++){const c=document.createElement("i");c.className="cf";c.style.cssText="left:"+(Math.random()*100)+"%;background:"+C[i%5]+";animation-duration:"+(2.2+Math.random()*2)+"s;animation-delay:"+(Math.random()*1.4)+"s;border-radius:"+(i%3?"2px":"50%");o.appendChild(c)}}
 document.body.appendChild(o);const x=()=>o.remove();document.getElementById("loveX").onclick=x;o.onclick=e=>{if(e.target===o)x()};document.getElementById("loveX").focus()}
 function resetAsk(){document.getElementById("rs").innerHTML='<div class="fb bad">This erases your XP, streak and scores.<button class="btn" onclick="resetGo()">Yes, erase everything</button></div>'}
 function resetGo(){S={xp:0,streak:0,last:"",done:{},open:0,started:false,set:S.set};save();home()}
@@ -120,8 +121,8 @@ function applySet(){const r=document.documentElement,b=document.body,t=S.set.the
 if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);
 ["--blue","--blue2","--on"].forEach(v=>r.style.removeProperty(v));const P=PAL[S.set.pal];if(P){const c=dark?P.d:P.l;r.style.setProperty("--blue",c[0]);r.style.setProperty("--blue2",c[1]);r.style.setProperty("--on",dark?"#0f1a28":"#fff")}
 $.style.zoom=S.set.size==="l"?1.15:1;
-["plain","dunes"].forEach(w=>b.classList.toggle("w-"+w,S.set.wall===w));b.classList.toggle("w-sky",S.set.wall==="sky"&&!dark);
-if(S.set.wall==="photo"&&WALL){const sc=dark?"rgba(15,26,40,.55)":"rgba(242,245,248,.6)";b.style.backgroundImage="linear-gradient("+sc+","+sc+"),url("+WALL+")";b.style.backgroundSize="cover";b.style.backgroundPosition="center"}else if(S.set.wall==="sky"&&dark){const n=nightSky();b.style.backgroundImage=n[0];b.style.backgroundSize=n[1];b.style.backgroundPosition=""}else{b.style.backgroundImage="";b.style.backgroundSize="";b.style.backgroundPosition=""}
+["plain","dunes"].forEach(w=>W.classList.toggle("w-"+w,S.set.wall===w));W.classList.toggle("w-sky",S.set.wall==="sky"&&!dark);
+if(S.set.wall==="photo"&&WALL){const sc=dark?"rgba(15,26,40,.55)":"rgba(242,245,248,.6)";W.style.backgroundImage="linear-gradient("+sc+","+sc+"),url("+WALL+")";W.style.backgroundSize="cover";W.style.backgroundPosition="center"}else if(S.set.wall==="sky"&&dark){const n=nightSky();W.style.backgroundImage=n[0];W.style.backgroundSize=n[1];W.style.backgroundPosition=""}else{W.style.backgroundImage="";W.style.backgroundSize="";W.style.backgroundPosition=""}
 b.classList.remove("calm")}
 try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>applySet())}catch(e){}
 function removeWall(){try{localStorage.removeItem("kab-wall")}catch(e){}WALL="";S.set.wall="diamonds";save();applySet();settings()}
@@ -151,7 +152,7 @@ let S={xp:0,streak:0,last:"",done:{},open:0,started:false};
 try{const r=localStorage.getItem("kab-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 S.set=Object.assign({theme:"auto",size:"m",anim:true,practice:false,pal:"flag",wall:"diamonds"},S.set||{});S.set.anim=true;
 const save=()=>{try{localStorage.setItem("kab-v1",JSON.stringify(S))}catch(e){}};
-const $=document.getElementById("app");
+const $=document.getElementById("app"),W=document.getElementById("wall");
 const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const day=()=>new Date().toISOString().slice(0,12);
 let L=null;
