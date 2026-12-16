@@ -66,6 +66,11 @@ body.warm::before{opacity:1}
 .w-plain{background-image:none!important}
 .w-dunes{background-image:radial-gradient(ellipse at 50% 120%,rgba(217,164,89,.55),transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(190,120,60,.35),transparent 55%),linear-gradient(rgba(255,207,0,.08),transparent)!important}
 .w-sky{background-image:radial-gradient(circle at 82% 18%,#fffbe0 0 26px,#ffe066 27px,rgba(255,200,0,.55) 60px,rgba(255,200,0,.18) 140px,transparent 260px),linear-gradient(180deg,rgba(90,170,240,.42),rgba(160,215,255,.20) 45%,transparent 80%),radial-gradient(ellipse 140px 30px at 18% 22%,rgba(255,255,255,.85),transparent),radial-gradient(ellipse 110px 24px at 36% 32%,rgba(255,255,255,.7),transparent),radial-gradient(ellipse 160px 34px at 62% 46%,rgba(255,255,255,.6),transparent)!important;background-size:auto!important}
+.urow{display:flex;gap:8px;align-items:center}.urow .unit{flex:1;margin:10px 0}.wl{font-size:22px;background:var(--card);border:2px solid var(--line);border-radius:12px;width:52px;height:52px;cursor:pointer;flex:none}
+.wl[disabled]{opacity:.5;cursor:not-allowed}
+.wr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.wr:last-child{border:0}.wr span{color:var(--mute);text-align:right}
+.ti{width:100%;font:600 22px Georgia,serif;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.key{font:600 20px Georgia,serif;min-width:44px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+#toasts{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:60;pointer-events:none}.toast{background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:10px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:popin .3s}
 .nav{display:flex;gap:10px;margin-top:26px}.nav .btn{margin-top:0}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
@@ -75,40 +80,64 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script>
 const RAW=`Greetings|Azul|azul=hello;azul fell-awen=hello to you all;tanemmirt=thank you;ih=yes;uhu=no;ttxil-k=please;ar tufat=see you soon;smeḥ-iyi=excuse me;ṣbaḥ lxir=good morning;msa lxir=good evening;ṣaḥḥa=well done;ahat=maybe
 Family|Tawacult|baba=dad;yemma=mom;gma=my brother;weltma=my sister;jeddi=my grandfather;aqcic=boy;taqcict=girl;argaz=man;tameṭṭut=woman;mmi=my son;yelli=my daughter;tamɣart=old woman
-Numbers 1–10|Amḍan|yiwen=1;sin=2;kraḍ=3;kkuẓ=4;smmus=5;sdeṣ=6;sa=7;tam=8;tẓa=9;meraw=10;amezwaru=first;aneggaru=last
-Numbers 11–19|Amḍan 2|ṭṭaɛc=11;ṭnaɛc=12;ṭlaṭṭac=13;ṛbeɛṭac=14;xemsṭac=15;seṭṭac=16;sebɛṭac=17;tmenṭac=18;tesɛṭac=19;ṣṣifr=zero;alef=1000;amḍan=number
-Tens up to 100|Mmiya|ɛecrin=20;tlatin=30;ṛebɛin=40;xemsin=50;settin=60;sebɛin=70;tmanin=80;tesɛin=90;mmiya=100;yiwen d ɛecrin=21;sin d tlatin=32;kraḍ d ṛebɛin=43
+Numbers 1–10|Amḍan|yiwen=1;sin=2;kraḍ=3;kkuẓ=4;semmus=5;sḍis=6;sa=7;tam=8;tẓa=9;mraw=10;amezwaru=first;aneggaru=last
+Numbers 11–19|Amḍan 2|ḥdac=11;tnac=12;ṭlaṭṭac=13;rbeɛṭac=14;xmesṭac=15;seṭṭac=16;sbeɛṭac=17;tmenṭac=18;tesɛṭac=19;ṣṣifr=zero;alef=1000;amḍan=number
+Tens up to 100|Mmiya|ɛecrin=20;tlatin=30;ṛebɛin=40;xemsin=50;settin=60;sebɛin=70;tmanyin=80;ttesɛin=90;mya=100;yiwen d ɛecrin=21;sin d tlatin=32;kraḍ d ṛebɛin=43
 Colors & things|Initen|azegzaw=green;aberkan=black;amellal=white;azeggaɣ=red;awraɣ=yellow;aman=water;aɣrum=bread;axxam=house;tamurt=land;tafat=light;adfel=snow;akal=earth
 Time|Akud|ass=day;iḍ=night;tameddit=evening;aseggas=year;tafsut=spring;anebdu=summer;tagrest=winter;ass-a=today;azekka=tomorrow;iḍelli=yesterday;ṣbaḥ=morning;tasaɛet=hour
 Little words|Awalen|acu=what;anda=where;melmi=when;amek=how;ayɣer=why;anwa=who;acḥal=how much;yella=there is;ulac=there is none;mačči=is not;ɣer=to;deg=in
 Verbs 1|Isenfaren|ečč=eat;swu=drink;ṛuḥ=go;ffeɣ=go out;kcem=enter;ṭṭes=sleep;xdem=work;ini=say;ẓṛ=see;sel=listen;ddu=walk;aru=write
-Verbs 2|Isenfaren 2|awi=take;efk=give;ṭṭef=hold;sɛu=have;bdu=begin;ɛiwed=repeat;ldi=open;mdel=close;ṭṭu=forget;cfu=remember;ḥmel=love;ffer=hide
+Verbs 2|Isenfaren 2|awi=take;efk=give;ṭṭef=hold;sɛu=have;bdu=begin;ɛiwed=repeat;ldi=open;mdel=close;ttu=forget;cfu=remember;ḥmel=love;ffer=hide
 Nature & places|Tilawt|adrar=mountain;asif=river;tafukt=sun;ayyur=moon;itri=star;anẓar=rain;aseklu=tree;abrid=road;taddart=village;tamdint=city;amadal=world;tala=spring (water)
 Fruits|Lfakya|tuffaḥt=apple;tarṭuqalt=orange;tazrurt=grape;tazart=fig;arrumman=pomegranate;azemmur=olive;aknari=prickly pear;tabeṭṭixt=watermelon;tabanant=banana;tilimunt=lemon;lluz=almond;lfakya=fruit
 Vegetables|Lxeḍṛa|lxeḍṛa=vegetables;ibawen=beans;lbaṭaṭa=potato;lbaṣel=onion;ttum=garlic;ṭumaṭic=tomato;ifelfel=pepper;lxyar=cucumber;zzrudiya=carrot;lḥemmeṣ=chickpeas;ṣṣelṭa=salad;lqeṛɛa=pumpkin
 Food & drink|Učči|aɣrum=bread;ayefki=milk;aksum=meat;zzit=oil;atay=tea;lqahwa=coffee;tamellalt=egg;udi=butter;tamemt=honey;lemleḥ=salt;sukkar=sugar;učči=food
-Home & objects|Axxam|axxam=house;tawwurt=door;tasarut=key;lkas=glass;tabsilt=plate;taɣenjawt=spoon;ṭṭabla=table;lkursi=chair;tilifun=phone;adlis=book;taḥanut=shop;amkan=place
+Home & objects|Axxam|axxam=house;tawwurt=door;tasarut=key;lkas=glass;tabsilt=plate;taɣenǧawt=spoon;ṭṭabla=table;lkursi=chair;tilifun=phone;adlis=book;taḥanut=shop;amkan=place
 Body|Ixef|ixef=head;tiṭ=eye;imi=mouth;amezzuɣ=ear;afus=hand;aḍar=foot;ul=heart;iɣsan=bones;udem=face;idmaren=chest;tidi=sweat;idammen=blood
 Describing things|Aglam|ameqqran=big;amecṭuḥ=small;amaynut=new;aqdim=old;aɣezfan=long;afessas=easy;yelha=good;tecbeḥ=beautiful (f.);aẓidan=sweet;yeḥma=hot;ifreḥ=happy;ɛzizen=dear
 Sentences 1|Tinfaliyin|ur fhimeɣ ara=I don’t understand;ssneɣ taqbaylit=I know Kabyle;ad ččeɣ aɣrum=I will eat bread;ttxil-k efk-iyi aman=please give me water;tameṭṭut tetteddu ɣer uxxam=the woman goes to the house;isem-iw d Yidir=my name is Yidir;nekk d Aqbayli=I am Kabyle;anda telliḍ=where are you;ad ṛuḥeɣ ɣer taddart=I will go to the village;baba yeṭṭes deg uxxam=dad sleeps in the house;tamurt n Leqbayel tecbeḥ=Kabylia is beautiful;ad nṛuḥ ɣer wadrar azekka=we will go to the mountain tomorrow
 Sentences 2|Tinfaliyin 2|ad ččeɣ aɣrum d udi=I will eat bread and butter;ad swuɣ atay=I will drink tea;ttxil-k ldi tawwurt=please open the door;ttxil-k mdel tawwurt=please close the door;ttxil-k efk-iyi atay=please give me tea;ur ssneɣ ara=I don’t know;weltma teqqim deg uxxam=my sister sits in the house;aqcic yeqqim deg uxxam=the boy sits in the house;ad ṛuḥeɣ ɣer temdint azekka=I will go to the city tomorrow;yemma teffeɣ ɣer taddart=mom goes out to the village;baba yeffeɣ ɣer temdint=dad goes out to the city;gma yeṭṭes deg uxxam=my brother sleeps in the house
 Sentences 3|Tinfaliyin 3|amek telliḍ=how are you;tafukt tecbeḥ ass-a=the sun is beautiful today;taddart tecbeḥ=the village is beautiful;axxam-iw d ameqqran=my house is big;taddart-iw d tamecṭuḥt=my village is small;ur sɛiɣ ara adlis=I don’t have a book;sɛiɣ yiwen n uqcic=I have one boy;ɣriɣ adlis ass-a=I read the book today;ur ẓṛiɣ ara baba=I haven’t seen dad;ad ččeɣ lbaṣel d ṭumaṭic=I will eat onion and tomato;ad ṛuḥeɣ ɣer taḥanut=I will go to the shop;ad ẓṛeɣ yemma azekka=I will see mom tomorrow`;
 const U=RAW.split("\n").map(l=>{const[a,b,c]=l.split("|");return{t:a,k:b,i:c.split(";").map(p=>p.split("="))}});
-const PASS=.8,TRIES=5,VER="1.9",NEWS="the app now runs faster and scrolls more smoothly.";
-function unitBtn(n){const u=U[n],lock=n>S.open,d=S.done[n],ok=d!=null&&d>=PASS;return `<button class="unit${ok?" done":""}${n===S.open?" cur":""}" ${lock?"disabled":""} onclick="start(${n})"><span class="ic">${ok?"✓":n+1}</span><span><b>${u.t} <small>· ${u.k}</small></b><small>${lock?"Locked: pass the previous unit":d!=null?"Best: "+Math.round(d*100)+"%":u.i.length+" words"}</small></span></button>`}
+const PASS=.8,TRIES=5,VER="2.2",NEWS="a unit’s word list (📖) now unlocks once you complete that unit.";
+function unitBtn(n){const u=U[n],lock=n>S.open,d=S.done[n],ok=d!=null&&d>=PASS;return `<div class="urow"><button class="unit${ok?" done":""}${n===S.open?" cur":""}" ${lock?"disabled":""} onclick="start(${n})"><span class="ic">${ok?"✓":n+1}</span><span><b>${u.t} <small>· ${u.k}</small></b><small>${lock?"Locked: pass the previous unit":d!=null?"Best: "+Math.round(d*100)+"%":u.i.length+" words"}</small></span></button><button class="wl" ${ok?`onclick="words(${n})"`:"disabled"} aria-label="${ok?"Word list":"Word list, locked until you complete this unit"}">${ok?"📖":"🔒"}</button></div>`}
 function unitList(){const c=Math.min(S.open,U.length-1),st=Math.min(c,Math.max(0,U.length-3)),en=st+3,ix=[...Array(U.length).keys()];const grp=(l,t)=>l.length?`<details class="more"><summary>${t} (${l.length})</summary>${l.map(unitBtn).join("")}</details>`:"";return grp(ix.filter(n=>n<st),"Earlier units")+ix.filter(n=>n>=st&&n<en).map(unitBtn).join("")+grp(ix.filter(n=>n>=en),"More units")}
 function news(){return S.ver===VER?"":`<div class="fb ok">New in version ${VER}: ${NEWS}<button class="btn" onclick="S.ver=VER;save();home()">Got it</button></div>`}
 function copyTxt(t){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok}
 function report(ctx){const t="Taqbaylit v"+VER+" feedback\n"+ctx+"\nWhat’s wrong: ";const e=document.getElementById("rep");const fb=()=>{let ok=false;try{ok=copyTxt(t)}catch(x){}if(!e)return;if(ok)e.textContent="Copied. Paste it into a message to me and add what’s wrong.";else{e.textContent="Copy this and send it to me:";const a=document.createElement("textarea");a.readOnly=true;a.rows=3;a.style.width="100%";a.value=t;e.appendChild(a)}};try{if(navigator.share){navigator.share({text:t}).catch(x=>{if(!x||x.name!=="AbortError")fb()})}else fb()}catch(x){fb()}}
-const CHANGES=[["1.9","Performance: smoother scrolling and faster screens."],["1.8","Sky wallpaper: sun by day, moon and stars at night."],["1.7","Five new color themes (purple, teal, mint, sky, citrus) and a compact color picker."],["1.6","Color themes, wallpaper choices and custom photo wallpaper. Removed the animations setting."],["1.5","Settings page: theme, text size, animations, practice mode."],["1.4","Home screen shows your current unit and the next two, other units in dropdowns. Animated surprise."],["1.3","Redesigned About page, About card on the home screen."],["1.2","About page."],["1.1","Report a problem button."],["1.0","20 units of 12 words each, numbers up to 100, fruits, vegetables, sentences, and 5 tries per lesson."]];
+const CHANGES=[["2.2","Word lists unlock after completing the unit."],["2.1","Weak-word review only appears after a unit is completed."],["2.0","Weak-word practice, unit word lists, typed answers, daily goal, awards, daily reminders (Android app)."],["1.11","Corrected 13 spellings (numbers, spoon, forget) after a lexicon check."],["1.10","Back button and swipe go to the previous screen."],["1.9","Performance: smoother scrolling and faster screens."],["1.8","Sky wallpaper: sun by day, moon and stars at night."],["1.7","Five new color themes (purple, teal, mint, sky, citrus) and a compact color picker."],["1.6","Color themes, wallpaper choices and custom photo wallpaper. Removed the animations setting."],["1.5","Settings page: theme, text size, animations, practice mode."],["1.4","Home screen shows your current unit and the next two, other units in dropdowns. Animated surprise."],["1.3","Redesigned About page, About card on the home screen."],["1.2","About page."],["1.1","Report a problem button."],["1.0","20 units of 12 words each, numbers up to 100, fruits, vegetables, sentences, and 5 tries per lesson."]];
 let tapN=0,tapT=0;
 function tapName(){tapN++;clearTimeout(tapT);tapT=setTimeout(()=>{tapN=0},1500);if(tapN>=3){tapN=0;showLove()}}
 function showLove(){if(document.getElementById("love"))return;const o=document.createElement("div");o.id="love";o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML='<div class="ovc"><div class="heart">❤️</div><h2>Ramy i love ya</h2><button class="btn" id="loveX">Close</button></div><span class="pp" style="left:12px">🎉</span><span class="pp" style="right:12px;animation-delay:.15s">🎊</span>';
 if(S.set.anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const C=["#1565b0","#2a9a43","#ffcf00","#d52b1e","#ffffff"];for(let i=0;i<40;i++){const c=document.createElement("i");c.className="cf";c.style.cssText="left:"+(Math.random()*100)+"%;background:"+C[i%5]+";animation-duration:"+(2.2+Math.random()*2)+"s;animation-delay:"+(Math.random()*1.4)+"s;border-radius:"+(i%3?"2px":"50%");o.appendChild(c)}}
 document.body.appendChild(o);const x=()=>o.remove();document.getElementById("loveX").onclick=x;o.onclick=e=>{if(e.target===o)x()};document.getElementById("loveX").focus()}
 function resetAsk(){document.getElementById("rs").innerHTML='<div class="fb bad">This erases your XP, streak and scores.<button class="btn" onclick="resetGo()">Yes, erase everything</button></div>'}
-function resetGo(){S={xp:0,streak:0,last:"",done:{},open:0,started:false,set:S.set};save();home()}
-function setOpt(k,v){const y=window.scrollY;S.set[k]=v;save();applySet();settings();window.scrollTo(0,y)}
+function resetGo(){S={xp:0,streak:0,last:"",done:{},open:0,started:false,set:S.set};ens();save();home()}
+const ALL=[].concat(...U.map(u=>u.i)),IDX={};ALL.forEach(i=>IDX[i[0]]=i[1]);const UN={};U.forEach((u,n)=>u.i.forEach(i=>(UN[i[0]]=UN[i[0]]||[]).push(n)));
+const ACH=[["first","First step","Finish your first lesson"],["unit1","Unit passed","Pass a unit with 80%"],["perfect","Flawless","Finish a unit with no mistakes"],["streak3","3-day streak","Practice 3 days in a row"],["streak7","7-day streak","Practice 7 days in a row"],["words50","50 words","Answer 50 different words correctly"],["words100","100 words","Answer 100 different words correctly"],["units5","5 units","Pass 5 units"],["units10","10 units","Pass 10 units"],["xp500","500 XP","Earn 500 XP"],["xp1000","1000 XP","Earn 1000 XP"],["goal","Daily goal","Reach your daily goal"],["back","Comeback","Master a weak word"]];
+function ens(){if(S.last&&S.last.length>10)S.last=S.last.slice(0,10);S.words=S.words||{};S.today=S.today||{d:"",n:0};S.ach=S.ach||{}}
+function toast(m){let c=document.getElementById("toasts");if(!c){c=document.createElement("div");c.id="toasts";document.body.appendChild(c)}const d=document.createElement("div");d.className="toast";d.textContent=m;c.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function track(k,ok){const w=S.words[k]=S.words[k]||{o:0,b:0,s:0};if(ok){w.o++;w.s++;const t=day();if(S.today.d!==t)S.today={d:t,n:0};S.today.n++;if(S.today.n===S.set.goal){S.today.hit=t;toast("🎉 Daily goal reached!");check()}}else{w.b++;w.s=0}save()}
+function weakItems(){return Object.keys(S.words).filter(k=>IDX[k]&&S.words[k].b>0&&S.words[k].s<3&&UN[k].some(n=>S.done[n]>=PASS)).map(k=>[k,IDX[k]])}
+function check(fin,perfect){const W=Object.values(S.words),ps=Object.values(S.done).filter(v=>v>=PASS).length,ln=W.filter(w=>w.o>0).length,C={first:fin,unit1:ps>=1,perfect:perfect,streak3:S.streak>=3,streak7:S.streak>=7,words50:ln>=50,words100:ln>=100,units5:ps>=5,units10:ps>=10,xp500:S.xp>=500,xp1000:S.xp>=1000,goal:S.today.hit===day(),back:W.some(w=>w.b>0&&w.s>=3)};ACH.forEach(a=>{if(C[a[0]]&&!S.ach[a[0]]){S.ach[a[0]]=day();toast("🏆 "+a[1])}});save()}
+function dash(){const t=day(),n=S.today.d===t?S.today.n:0,g=S.set.goal,w=weakItems().length;return `<div class="card"><h3>Today</h3><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,n/g*100)}%"></i></div><p class="note" style="margin:0">${n>=g?"Daily goal reached! 🎉":n+" of "+g+" correct answers"}</p><div class="nav">${Object.values(S.done).some(v=>v>=PASS)?`<button class="btn ghost" onclick="startWeak()">Weak words (${w})</button>`:""}<button class="btn ghost" onclick="nav('awards')">Awards ${Object.keys(S.ach).length}/${ACH.length}</button></div></div>`}
+let WN=0;
+function words(n){if(!(S.done[n]>=PASS)){toast("Complete this unit to unlock its word list");return}WN=n;nav("words")}
+function wordsView(){if(!(S.done[WN]>=PASS)){homeView();return}document.body.classList.remove("warm");L=null;const u=U[WN];$.innerHTML=head()+`<h2>Unit ${WN+1}: ${u.t}</h2><p class="note">${u.k}. Your review list for this unit.</p><div class="card">`+u.i.map(i=>{const wk=weakItems().some(x=>x[0]===i[0]);return `<div class="wr"><b>${i[0]}${wk?" ⚠":""}</b><span>${i[1]}</span></div>`}).join("")+`</div><button class="btn" onclick="start(${WN})">Practice this unit again</button><button class="btn ghost" onclick="home()">Back to units</button>`}
+function awardsView(){document.body.classList.remove("warm");L=null;$.innerHTML=head()+`<h2>Awards</h2>`+ACH.map(a=>{const d=S.ach[a[0]];return `<div class="card" style="opacity:${d?1:.55}"><h3>${d?"🏆":"🔒"} ${a[1]}</h3><p class="note">${a[2]}${d?" • "+d:""}</p></div>`}).join("")+`<button class="btn" onclick="home()">Back to units</button>`}
+function typeHtml(c){return `<p class="note">Type this in Kabyle</p><div class="q">${c.it[1]}</div><input id="ti" class="ti" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkType()"><div class="keys">${"ɣɛḥḍṣṭẓṛčǧ".split("").map(ch=>`<button class="key" onclick="ins('${ch}')">${ch}</button>`).join("")}</div><button class="btn" id="chk" onclick="checkType()">Check</button>`}
+function ins(ch){const i=document.getElementById("ti");if(!i||i.disabled)return;const a=i.selectionStart,b=i.selectionEnd;i.value=i.value.slice(0,a)+ch+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1)}
+function checkType(){if(L.answered)return;const c=L.q[L.idx],f=x=>x.normalize("NFC").toLowerCase().replace(/\s+/g," ").trim(),i=document.getElementById("ti");i.disabled=true;document.getElementById("chk").disabled=true;mark(f(i.value)===f(c.it[0]),c.it[0])}
+const hasLN=()=>!!(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications);
+async function sched(){if(!hasLN())return;const LN=Capacitor.Plugins.LocalNotifications;try{await LN.cancel({notifications:[{id:1}]});if(!S.set.rem)return;const p=await LN.requestPermissions();if(p.display!=="granted"){S.set.rem=false;save();settings();return}await LN.schedule({notifications:[{id:1,title:"Taqbaylit",body:"Time for your Kabyle practice 🔥",schedule:{on:{hour:S.set.remH,minute:0},allowWhileIdle:true}}]})}catch(e){}}
+let ST=["units"];
+function nav(h){if((location.hash.slice(1)||"units")===h)route();else location.hash=h}
+function home(){if(ST.length>1)history.go(1-ST.length);else nav("units")}
+function settings(){nav("prefs")}
+function about(){nav("about")}
+function route(){const h=location.hash.slice(1)||"units",i=ST.lastIndexOf(h);if(i>=0)ST.length=i+1;else ST.push(h);window.scrollTo(0,0);if(h==="lesson"&&L)show();else if(h==="words")wordsView();else if(h==="awards")awardsView();else if(h==="about")aboutView();else if(h==="prefs")settingsView();else homeView()}
+window.addEventListener("hashchange",route);
+function setOpt(k,v){const y=window.scrollY;S.set[k]=v;save();if(k==="rem"||k==="remH")sched();applySet();settings();window.scrollTo(0,y)}
 let WALL="";try{WALL=localStorage.getItem("kab-wall")||""}catch(e){}
 const PAL={flag:null,sand:{l:["#a85a14","#f6e7d3"],d:["#e6a15c","#3b2a18"]},forest:{l:["#237a4a","#dff1e6"],d:["#5fd08c","#17372a"]},plum:{l:["#a0285f","#f7e0ec"],d:["#ec7fb0","#3d1f31"]},purple:{l:["#6d3fc0","#ece4fa"],d:["#b79cf2","#2a1f45"]},teal:{l:["#0b8a8f","#dcf3f3"],d:["#4fd1d6","#12383a"]},mint:{l:["#138a68","#dff5ec"],d:["#5be0b5","#153a2e"]},sky:{l:["#0b84c0","#e0f1fb"],d:["#66c3f5","#14354a"]},citrus:{l:["#c75a08","#fdebd9"],d:["#ffa357","#3d2a14"]}};
 const NAMES={flag:"Flag",sand:"Sand",forest:"Forest",plum:"Plum",purple:"Purple",teal:"Teal",mint:"Mint",sky:"Sky",citrus:"Citrus"};
@@ -128,37 +157,39 @@ try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>appl
 function removeWall(){try{localStorage.removeItem("kab-wall")}catch(e){}WALL="";S.set.wall="diamonds";save();applySet();settings()}
 function pickWall(inp){const f=inp.files[0];if(!f)return;const msg=t=>{const n=document.getElementById("wmsg");if(n)n.textContent=t};const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.72);try{localStorage.setItem("kab-wall",d);WALL=d;S.set.wall="photo";save();applySet();settings()}catch(e){msg("That photo is too large to save on this phone. Try a smaller one.")}};im.onerror=()=>msg("Couldn’t read that image.");im.src=rd.result};rd.onerror=()=>msg("Couldn’t read that file.");rd.readAsDataURL(f)}
 const seg=(k,o)=>`<div class="segs">`+o.map(([v,l])=>`<button class="seg${S.set[k]===v?" on":""}" onclick='setOpt("${k}",${JSON.stringify(v)})'>${l}</button>`).join("")+`</div>`;
-function settings(){document.body.classList.remove("warm");L=null;$.innerHTML=head()+`<h2>Settings</h2>
+function settingsView(){document.body.classList.remove("warm");L=null;$.innerHTML=head()+`<h2>Settings</h2>
 <div class="card"><h3>Appearance</h3>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}</div>
 <div class="card"><h3>Text size</h3>${seg("size",[["m","Normal"],["l","Large"]])}</div>
 <div class="card"><h3>Color theme</h3><div class="swatches">${Object.keys(PAL).map(k=>`<button class="sw${S.set.pal===k?" on":""}" style="background:${PAL[k]?PAL[k].l[0]:"conic-gradient(#1565b0 0 33%,#2a9a43 0 66%,#ffcf00 0)"}" aria-label="${NAMES[k]}" title="${NAMES[k]}" onclick='setOpt("pal","${k}")'></button>`).join("")}</div><p class="note">${NAMES[S.set.pal]||"Flag"}</p></div>
 <div class="card"><h3>Wallpaper</h3>${seg("wall",[["diamonds","Diamonds"],["plain","Plain"],["dunes","Dunes"],["sky","Sky"]].concat(WALL?[["photo","My photo"]]:[]))}<input type="file" accept="image/*" id="wp" hidden onchange="pickWall(this)"><button class="btn ghost" onclick="document.getElementById('wp').click()">Choose my own photo</button>${WALL?'<button class="btn ghost" onclick="removeWall()">Remove my photo</button>':''}<div id="wmsg" class="note"></div><p class="note">Your photo is saved only on this phone.</p></div>
 <div class="card"><h3>Lesson mode</h3>${seg("practice",[[false,"Standard: 5 tries"],[true,"Practice: unlimited"]])}<p class="note">Practice mode never sends you back to the start of the unit. You still need 80% on first tries to pass.</p></div>
+<div class="card"><h3>Daily goal</h3>${seg("goal",[[10,"Easy: 10"],[20,"Normal: 20"],[40,"Hard: 40"]])}<p class="note">Correct answers per day.</p></div>
+<div class="card"><h3>Daily reminder</h3>${seg("rem",[[false,"Off"],[true,"On"]])}${seg("remH",[[9,"9 am"],[13,"1 pm"],[19,"7 pm"],[21,"9 pm"]])}${hasLN()?"":'<p class="note">Reminders only work in the Android app.</p>'}</div>
 <div class="card"><h3>Your progress</h3><button class="btn ghost" onclick="S.started=false;save();home()">Change my starting level</button><div id="rs"></div><button class="btn ghost" onclick="resetAsk()">Reset my progress</button></div>
 <div class="card"><h3>Help</h3><button class="btn ghost" onclick="about()">About this app</button><button class="btn ghost" onclick="report('From settings')">Report a problem or suggest a word</button><div id="rep" class="note"></div></div>
 <button class="btn" onclick="home()">Back to units</button>`}
-function about(){document.body.classList.remove("warm");L=null;$.innerHTML=head()+`<div class="hero"><span class="logo big">${FENNEC}</span><h2>Taqbaylit</h2><p class="note">Learn Kabyle one small step at a time<br>Version ${VER}</p></div>
+function aboutView(){document.body.classList.remove("warm");L=null;$.innerHTML=head()+`<div class="hero"><span class="logo big">${FENNEC}</span><h2>Taqbaylit</h2><p class="note">Learn Kabyle one small step at a time<br>Version ${VER}</p></div>
 <div class="card"><h3>Made by</h3><p><span class="who" onclick="tapName()">Rehan Ali</span></p><p class="note">Built for a friend who is learning Kabyle.</p></div>
 <div class="card"><h3>How it works</h3><ul><li>20 units with 12 words each, from greetings to full sentences</li><li>Pass a unit with 80% or more to unlock the next one</li><li>You get 5 tries per lesson, then you restart the unit</li><li>Earn XP and keep a daily streak</li></ul></div>
 <div class="card"><h3>Your data</h3><p>Your progress is saved only on this phone. Nothing is sent anywhere unless you tap a report button and send the message yourself.</p></div>
 <div class="card"><h3>About the words</h3><p>The vocabulary was written by hand and may contain mistakes, and Kabyle spelling varies between regions. If something looks wrong, please report it.</p></div>
 <div class="card"><h3>Version history</h3>`+CHANGES.map(c=>`<p><b>${c[0]}</b>: ${c[1]}</p>`).join("")+`</div>
-<div class="card"><h3>Credits</h3><p>The colors and the \u2d63 (Yaz) come from the Amazigh flag. The title is written in Tifinagh.</p></div>
+<div class="card"><h3>Credits</h3><p>The colors and the \u2d63 (Yaz) come from the Amazigh flag. The title is written in Tifinagh. Spellings were checked against the KabLex lexicon (AƔBALU, CC-BY-4.0).</p></div>
 <button class="btn ghost" onclick="report('From the About page')">Report a problem</button><div id="rep" class="note"></div><div id="rs"></div><button class="btn ghost" onclick="resetAsk()">Reset my progress</button><button class="btn" onclick="home()">Back to units</button>`}
-function reportCur(){const c=L.q[L.idx];report("Unit "+(L.n+1)+" "+U[L.n].t+": "+c.it[0]+" = "+c.it[1])}
+function reportCur(){const c=L.q[L.idx];report(L.title+": "+c.it[0]+" = "+c.it[1])}
 const FENNEC=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1565b0"/><path d="M13 5 29 31 11 37Z" fill="#e9b872"/><path d="M51 5 35 31 53 37Z" fill="#e9b872"/><path d="M15 14 25 31 14 34Z" fill="#f6dfc0"/><path d="M49 14 39 31 50 34Z" fill="#f6dfc0"/><path d="M9 36Q32 26 55 36Q52 52 32 60Q12 52 9 36Z" fill="#e9b872"/><path d="M32 44 22 50Q32 60 42 50Z" fill="#f6dfc0"/><circle cx="22" cy="41" r="3" fill="#2b1d12"/><circle cx="42" cy="41" r="3" fill="#2b1d12"/><ellipse cx="32" cy="50" rx="3.2" ry="2.4" fill="#2b1d12"/></svg>`;
 try{["icon","apple-touch-icon"].forEach(r=>{const l=document.createElement("link");l.rel=r;l.href="data:image/svg+xml,"+encodeURIComponent(FENNEC);document.head.appendChild(l)})}catch(e){}
 let S={xp:0,streak:0,last:"",done:{},open:0,started:false};
 try{const r=localStorage.getItem("kab-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-S.set=Object.assign({theme:"auto",size:"m",anim:true,practice:false,pal:"flag",wall:"diamonds"},S.set||{});S.set.anim=true;
+S.set=Object.assign({theme:"auto",size:"m",anim:true,practice:false,pal:"flag",wall:"diamonds",goal:20,rem:false,remH:19},S.set||{});S.set.anim=true;ens();
 const save=()=>{try{localStorage.setItem("kab-v1",JSON.stringify(S))}catch(e){}};
 const $=document.getElementById("app"),W=document.getElementById("wall");
 const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const day=()=>new Date().toISOString().slice(0,12);
+const dayOf=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")},day=()=>dayOf(Date.now());
 let L=null;
 
 function head(){return `<div class="flag"><i style="background:#1565b0"></i><i style="background:var(--green)"></i><i style="background:var(--gold)"></i><b>ⵣ</b></div><header>${L?'<button class="home" onclick="home()" aria-label="Back to units">← Units</button>':''}<h1>${L?'':'<span class="logo">'+FENNEC+'</span>'}ⵜⴰⵇⴱⴰⵢⵍⵉⵜ <small>Taqbaylit</small></h1><div class="stats">${L?'':'<button class="home" onclick="settings()" aria-label="Settings">⚙</button>'}<span title="Streak">🔥 ${S.streak}</span><span title="XP">⭐ ${S.xp}</span></div></header>`}
-function home(){document.body.classList.remove("warm");
+function homeView(){document.body.classList.remove("warm");
  L=null;
  if(!S.started){
   $.innerHTML=head()+`<h2>Azul Ramy! Where should we start from?</h2><p class="note">You can always replay any unit you’ve unlocked.</p>
@@ -166,36 +197,30 @@ function home(){document.body.classList.remove("warm");
   <button class="btn ghost" onclick="begin(7)">I know the basics — unlock up to Unit 8</button>
   <button class="btn ghost" onclick="begin(U.length-1)">Unlock everything</button>`;return}
  const total=U.length,dn=Object.keys(S.done).length;
- $.innerHTML=head()+news()+`<div class="bar"><i style="width:${dn/total*100}%"></i></div>`+
+ $.innerHTML=head()+news()+dash()+`<div class="bar"><i style="width:${dn/total*100}%"></i></div>`+
  unitList()+
  `<p class="note">Pass a unit with 80% or more to unlock the next one.</p><div class="card"><h3>About Taqbaylit</h3><p>A Kabyle learning app with 20 units, from greetings to full sentences. Made by <span class="who" onclick="tapName()">Rehan Ali</span>.</p><button class="btn ghost" onclick="about()">More about this app</button><p class="note">Version ${VER}</p></div>`;
 }
 function begin(n){S.ver=VER;S.started=true;S.open=n;save();home()}
-function start(n){document.body.classList.remove("warm");
- const u=U[n],items=sh(u.i).slice(0,12);
- const q=items.map(it=>{
-  const ph=it[0].split(" ").length>=3;
-  if(ph)return{type:"build",it};
-  return{type:"mc",dir:Math.random()<.5?0:1,it};
- });
- L={n,q,idx:0,total:q.length,lives:S.set.practice?1e9:TRIES,practice:S.set.practice,firstTry:0,seen:new Set(),sel:[],answered:false};
- show();
-}
+function startQ(items,n,pool,title){document.body.classList.remove("warm");const q=items.map(it=>{if(it[0].split(" ").length>=3)return{type:"build",it};if(Math.random()<.3)return{type:"type",it};return{type:"mc",dir:Math.random()<.5?0:1,it}});L={n,q,idx:0,total:q.length,pool,title,lives:S.set.practice?1e9:TRIES,practice:S.set.practice,firstTry:0,seen:new Set(),sel:[],answered:false};nav("lesson")}
+function start(n){startQ(sh(U[n].i).slice(0,12),n,U[n].i,"Unit "+(n+1)+" "+U[n].t)}
+function startWeak(){const w=weakItems();if(!w.length){toast("No weak words right now. Nice!");return}startQ(sh(w).slice(0,10),-1,ALL,"Weak words")}
+function again(){if(L&&L.n<0)startWeak();else start(L?L.n:0)}
 function show(){
  if(L.idx>=L.q.length)return finish();
  const c=L.q[L.idx],u=U[L.n],pct=L.idx/L.q.length*100;
  let h=head()+`<div class="bar"><i style="width:${Math.min(100,L.firstTry/L.total*100)}%"></i></div><div class="note" style="margin:-14px 0 14px">${L.practice?"Practice mode: unlimited tries":`Tries left: <span style="color:var(--red)">${'♥'.repeat(L.lives)}</span><span style="opacity:.3">${'♥'.repeat(TRIES-L.lives)}</span>`}</div>`;
- if(c.type==="mc"){
-  const f=c.dir,ans=c.it[f===0?1:0],pool=U[L.n].i.map(x=>x[f===0?1:0]).filter(x=>x!==ans);
+ if(c.type==="type"){h+=typeHtml(c)}else if(c.type==="mc"){
+  const f=c.dir,ans=c.it[f===0?1:0],pool=L.pool.map(x=>x[f===0?1:0]).filter(x=>x!==ans);
   c.opts=c.opts||sh([ans,...sh(pool).slice(0,3)]);
   h+=`<p class="note">${f===0?"What does this mean?":"How do you say this in Kabyle?"}</p><div class="q">${c.it[f]}</div>`+
   c.opts.map((o,i)=>`<button class="opt" data-o="${i}" onclick="pick(${i})">${o}</button>`).join("");
  }else{
-  if(!c.tiles){const own=c.it[0].split(" "),extra=sh(U[L.n].i.filter(x=>x!==c.it).flatMap(x=>x[0].split(" "))).filter(w=>!own.includes(w)).slice(0,2);c.tiles=sh([...own,...extra])}
+  if(!c.tiles){const own=c.it[0].split(" "),extra=sh(L.pool.filter(x=>x!==c.it).flatMap(x=>x[0].split(" "))).filter(w=>!own.includes(w)).slice(0,2);c.tiles=sh([...own,...extra])}
   h+=`<p class="note">Build this in Kabyle</p><div class="q">${c.it[1]}</div><div class="tiles answer" id="ans"></div><div class="tiles" id="bank"></div><button class="btn" id="chk" onclick="checkBuild()" disabled>Check</button>`;
  }
- h+=`<div id="fb"></div><div class="nav"><button class="btn ghost" onclick="home()">Home</button><button class="btn ghost" onclick="start(${L.n})">Restart unit</button></div><p><button class="home" onclick="reportCur()">Report a problem with this word</button></p><div id="rep" class="note"></div>`;
- $.innerHTML=h;L.sel=[];L.answered=false;if(c.type==="build")drawTiles();
+ h+=`<div id="fb"></div><div class="nav"><button class="btn ghost" onclick="home()">Home</button><button class="btn ghost" onclick="again()">Restart unit</button></div><p><button class="home" onclick="reportCur()">Report a problem with this word</button></p><div id="rep" class="note"></div>`;
+ $.innerHTML=h;L.sel=[];L.answered=false;if(c.type==="build")drawTiles();if(c.type==="type")document.getElementById("ti").focus();
 }
 function drawTiles(){
  const c=L.q[L.idx];
@@ -207,7 +232,7 @@ function tile(i){if(L.answered)return;L.sel.push(i);drawTiles()}
 function untile(i){if(L.answered)return;L.sel=L.sel.filter(x=>x!==i);drawTiles()}
 function mark(ok,right){
  const c=L.q[L.idx];L.answered=true;document.body.classList.toggle("warm",!ok);
- const key=c.it[0];
+ const key=c.it[0];track(key,ok);
  if(ok){if(!L.seen.has(key)){L.firstTry++;S.xp+=10}}else{L.lives--;L.q.push({...c,tiles:null,opts:null})}
  L.seen.add(key);
  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"Correct! +"+(L.seen.size&&ok?"10 XP":""):"Not quite. Answer: "+right+(L.practice?"":" ("+L.lives+(L.lives===1?" try":" tries")+" left)")}</div><button class="btn" onclick="next()">Continue</button>`;
@@ -222,18 +247,17 @@ function checkBuild(){
  document.getElementById("chk").disabled=true;
 }
 function next(){if(L.lives<=0)return fail();L.idx++;show()}
-function fail(){document.body.classList.add("warm");$.innerHTML=head()+`<div class="center"><div class="big">💔</div><h2>Out of tries</h2><p class="note">You used all ${TRIES} tries. Restart the unit and give it another go.</p><button class="btn" onclick="start(${L.n})">Restart unit</button><button class="btn ghost" onclick="home()">Back to units</button></div>`}
+function fail(){document.body.classList.add("warm");$.innerHTML=head()+`<div class="center"><div class="big">💔</div><h2>Out of tries</h2><p class="note">You used all ${TRIES} tries. Restart the unit and give it another go.</p><button class="btn" onclick="again()">Restart unit</button><button class="btn ghost" onclick="home()">Back to units</button></div>`}
 function finish(){
  const p=L.firstTry/L.total,n=L.n,pass=p>=PASS;
- if(p>(S.done[n]||0))S.done[n]=p;
+ if(n>=0&&p>(S.done[n]||0))S.done[n]=p;
  if(pass&&n===S.open&&n<U.length-1)S.open=n+1;
  const t=day();
- if(S.last!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,12);S.streak=S.last===y?S.streak+1:1;S.last=t}
- save();
- $.innerHTML=head()+`<div class="center"><div class="big">${Math.round(p*100)}%</div><h2>${pass?"Tanemmirt! Unit passed.":"Almost there"}</h2><p class="note">${pass?(n<U.length-1?"The next unit is unlocked.":"You finished every unit."):"You need 80% to unlock the next unit. Give it another go."}</p>
- <button class="btn" onclick="home()">Back to units</button><button class="btn ghost" onclick="start(${n})">Practice again</button></div>`;
+ if(S.last!==t){const y=dayOf(Date.now()-864e5);S.streak=S.last===y?S.streak+1:1;S.last=t} check(true,p>=1&&n>=0);save();
+ $.innerHTML=head()+`<div class="center"><div class="big">${Math.round(p*100)}%</div><h2>${n<0?"Practice complete":pass?"Tanemmirt! Unit passed.":"Almost there"}</h2><p class="note">${n<0?"Words you get right three times in a row leave your weak list.":pass?(n<U.length-1?"The next unit is unlocked.":"You finished every unit."):"You need 80% to unlock the next unit. Give it another go."}</p>
+ <button class="btn" onclick="home()">Back to units</button><button class="btn ghost" onclick="again()">Practice again</button></div>`;
 }
-applySet();home();
+applySet();route();
 </script>
 </body>
 </html>
