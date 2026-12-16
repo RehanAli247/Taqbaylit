@@ -1,4 +1,3 @@
-
 name: Build APK
 
 on:
@@ -33,6 +32,10 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Add notification permissions
+        run: |
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
       - name: Generate app icons
         continue-on-error: true
